@@ -1,6 +1,6 @@
 // The map of a game's home region, for every place that is not in Kanto.
 // Alloc and Free keep their line number in the ROM, so region_map.c can't grow without changing every game.
-// What only Johto needs is here instead.
+// What only Johto needs is here instead, and what only Sinnoh needs is in region_map_sinnoh.h.
 #if IS_HGSS
 
 // Adapted from Pokémon Heart & Soul. See CREDITS.md.
@@ -31,8 +31,8 @@ static const u32 sRegionMapJohto_Gfx[] = INCGFX_U32("graphics/pokenav/region_map
 static const u32 sRegionMapJohto_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_johto.bin", ".smolTM");
 
 #define REGION_MAP_HOME REGION_MAP_JOHTO
-#define HOME_REGION_MAP_SECTIONS sRegionMapSections_Johto
-#define JOHTO_REGION_MAP_INFO                                   \
+#define HOME_REGION_MAP_SECTION(x, y) sRegionMapSections_Johto[y][x]
+#define HOME_REGION_MAP_INFO                                    \
     [REGION_MAP_JOHTO] =                                        \
     {                                                           \
         .dexMapPalette = sPokedexAreaMapJohto_Pal,              \
@@ -44,10 +44,14 @@ static const u32 sRegionMapJohto_Tilemap[] = INCGFX_U32("graphics/pokenav/region
         .regionMapTilemap = sRegionMapJohto_Tilemap,            \
     },
 
+#elif IS_DPPT
+
+#include "region_map_sinnoh.h"
+
 #else
 
 #define REGION_MAP_HOME REGION_MAP_HOENN
-#define HOME_REGION_MAP_SECTIONS sRegionMap_MapSectionLayout
-#define JOHTO_REGION_MAP_INFO
+#define HOME_REGION_MAP_SECTION(x, y) sRegionMap_MapSectionLayout[y][x]
+#define HOME_REGION_MAP_INFO
 
 #endif // IS_HGSS

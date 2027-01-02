@@ -95,6 +95,25 @@ export function resolve({ blocks, targets, mapSets, identities }) {
   return games;
 }
 
+// Sinnoh's map reads every square from the rectangle of its place, so each needs squares of its own.
+export function checkPlaces({ regions, map_sections: places }, first) {
+  const start = places.findIndex(place => place.id === first), owners = new Map();
+  if (start < 0 || !regions.some(region => region.first === first)) throw Error('No region starts at ' + first);
+  const next = places.findIndex((place, i) => i > start && regions.some(region => region.first === place.id));
+  const own = places.slice(start, next < 0 ? undefined : next);
+  for (const { id, x, y, width, height } of own) {
+    if (![x, y, width, height].every(Number.isInteger) || x < 0 || y < 0 || width < 1 || height < 1 || x + width > 28 || y + height > 15)
+      throw Error(id + ' is outside the region map');
+    for (let row = y; row < y + height; row++)
+      for (let column = x; column < x + width; column++) {
+        const square = column + ', ' + row;
+        if (owners.has(square)) throw Error(owners.get(square) + ' and ' + id + ' share the square ' + square);
+        owners.set(square, id);
+      }
+  }
+  return own.map(place => place.id);
+}
+
 export function readRepository() {
   const { targets } = JSON.parse(text('docs/contracts/targets.json'));
   return { blocks: readDescriptions(text('game/include/constants/game_description.h')), targets: readTargets(text('game/Makefile')),
@@ -104,6 +123,7 @@ export function readRepository() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
+    checkPlaces(JSON.parse(text('game/src/data/region_map/region_map_sections.json')), 'MAPSEC_TWINLEAF_TOWN');
     for (const [name, game] of Object.entries(resolve(readRepository())))
       console.log(name + ': ' + game.GAME_REGION + ', starts in ' + game.GAME_START_MAP + ', ' + (game.saveId ?? 'not shipped'));
   } catch (error) {

@@ -1934,40 +1934,40 @@
     {
       "id": "MAPSEC_TWINLEAF_TOWN",
       "name": "TWINLEAF TOWN",
-      "x": 0,
-      "y": 0,
+      "x": 5,
+      "y": 13,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_201",
       "name": "ROUTE 201",
-      "x": 0,
-      "y": 0,
-      "width": 1,
+      "x": 5,
+      "y": 12,
+      "width": 3,
       "height": 1
     },
     {
       "id": "MAPSEC_VERITY_LAKEFRONT",
       "name": "VERITY LAKEFRONT",
-      "x": 0,
-      "y": 0,
+      "x": 4,
+      "y": 12,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_LAKE_VERITY",
       "name": "LAKE VERITY",
-      "x": 0,
-      "y": 0,
+      "x": 3,
+      "y": 12,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_SANDGEM_TOWN",
       "name": "SANDGEM TOWN",
-      "x": 0,
-      "y": 0,
+      "x": 8,
+      "y": 12,
       "width": 1,
       "height": 1
     }

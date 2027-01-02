@@ -377,7 +377,7 @@ const struct RegionMapInfo gRegionMapInfos[] =
         .regionMapGfx = sRegionMapSevii67_Gfx,
         .regionMapTilemap = sRegionMapSevii67_Tilemap,
     },
-    JOHTO_REGION_MAP_INFO
+    HOME_REGION_MAP_INFO
 };
 static const u8 sMapHealLocations[][3] =
 {
@@ -1209,7 +1209,7 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
         }
     // Every other place is in the home region.
     default:
-            return HOME_REGION_MAP_SECTIONS[y][x];
+            return HOME_REGION_MAP_SECTION(x, y);
     }
 }
 

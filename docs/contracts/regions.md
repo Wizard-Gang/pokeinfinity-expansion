@@ -24,7 +24,7 @@ Other parts of a region already have one source. Do not copy them into the descr
 | Map groups | `group_order` in `game/data/maps/map_groups.json` for Hoenn and Kanto, `region_groups` for every later region. Region groups are only ever added at the end. Their maps have the same number in every game, and a game without them keeps the same ROM. |
 | Respawn points | `game/src/data/heal_locations.json`. `only_in` limits an entry to one game, such as `IS_DPPT`. |
 | Place names | `regions` in `game/src/data/region_map/region_map_sections.json`. Each region after Kanto reuses the same numbers, and only its own games know its names. A save keeps a place in one byte, which leaves each of these regions 43 names. |
-| Region map | `gRegionMapInfos` and `GetMapSecIdAt` in `game/src/region_map.c`. The rectangle of a place in `region_map_sections.json` must cover its squares in `region_map_layout_*.h`, or in `region_map_johto.h` for Johto. A region without a map of its own shows Hoenn's. |
+| Region map | `gRegionMapInfos` and `GetMapSecIdAt` in `game/src/region_map.c`. The rectangle of a place in `region_map_sections.json` must cover its squares in `region_map_layout_*.h`, or in `region_map_johto.h` for Johto. Sinnoh has no second table: its rectangles are the squares, and `node tools/checks/regions.mjs` refuses a place without squares of its own. A region without a map of its own shows Hoenn's. |
 | Wild Pokémon | `game/src/data/wild_encounters.json`, and the guard for each table in `game/tools/wild_encounters/wild_encounters_to_header.py`. A label that ends in `_Morning`, `_Day`, `_Evening` or `_Night` is the table for that time. A map without an evening table uses the day's, and any other missing time uses the morning's. A label without a time counts as the morning's. |
 | Trainers, flags, variables and items | [Shared identifiers](../../game/docs/contracts/id-registry.md), checked by `tools/checks/identifiers.mjs` |
 | Site profile, slot and cartridge ID | [targets.json](targets.json) and `platform/profiles` |
@@ -68,7 +68,8 @@ Some things differ from Platinum for now:
 
 - Barry doesn't walk behind the player to the lake. He runs ahead and waits there, and he calls out when the player goes the other way. A partner who follows would change the saves of every game.
 - The rival is always called Barry. The player names him in the introduction, which is still Emerald's.
-- The Pokédex has no Sinnoh order and there is no Sinnoh map. The Journal is story text.
+- The Pokédex has no Sinnoh order. The Journal is story text.
+- The region map is original. It shows the whole region of the plan on [#9](https://github.com/Wizard-Gang/pokeinfinity-expansion/issues/9), and a place has a name once its maps are in the build. It has no close-up pictures of the towns, and nobody can fly in Sinnoh yet.
 - People use sprites that the engine already has, such as Wally for Barry, Professor Birch for Rowan and Steven for Cyrus. The music comes from Hoenn and Kanto.
 - Water doesn't move, doors don't open and wild Pokémon are the same at every time of day.
 - The Pokémon Center has one floor.

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { fields, readDescriptions, readMapSets, readRepository, readTargets, resolve } from '../tools/checks/regions.mjs';
+import { checkPlaces, fields, readDescriptions, readMapSets, readRepository, readTargets, resolve } from '../tools/checks/regions.mjs';
 
 // Two made-up regions with one target each. Duo stands for a combined build of two games. They reserve no ID.
 const values = { GAME_REGION: 'REGION_TEST', GAME_START_MAP: 'MAP_TEST_ROOM', GAME_START_X: '-1', GAME_START_Y: '4',
@@ -80,4 +80,21 @@ test('the engine reads the description where a new game starts', () => {
   assert.match(readFileSync(new URL('../game/include/config/overworld.h', import.meta.url), 'utf8'), /^#define OW_TIME_OF_DAY_ENCOUNTERS +GAME_HAS_TIME_ENCOUNTERS\b/m);
   assert.match(readFileSync(new URL('../game/include/config/overworld.h', import.meta.url), 'utf8'), /^#define OW_FOLLOWERS_ENABLED +GAME_HAS_FOLLOWERS\b/m);
   for (const file of ['new_game', 'overworld', 'pokedex']) assert.doesNotMatch(source(file), /\bIS_HGSS\b/);
+});
+
+test('two places of Sinnoh on one square and a place outside the map are refused by name', () => {
+  const place = (id, x, y, width = 1, height = 1) => ({ id, name: id, x, y, width, height });
+  const check = (...places) => checkPlaces({ regions: [{ first: 'OLD' }, { first: 'A' }], map_sections: [place('OLD', 0, 0), ...places] }, 'A');
+  assert.deepEqual(check(place('A', 0, 0, 3), place('B', 3, 0), place('C', 27, 14)), ['A', 'B', 'C']);
+  assert.throws(() => check(place('A', 0, 0, 3), place('B', 2, 0)), /^Error: A and B share the square 2, 0$/);
+  assert.throws(() => check(place('A', 26, 0, 3)), /A is outside the region map/);
+  assert.throws(() => check(place('A', 0, 0), place('B', 0, 13, 1, 3)), /B is outside the region map/);
+  assert.throws(() => check(place('A', 0, 0, 0)), /A is outside the region map/);
+  assert.throws(() => check(place('B', 0, 0)), /No region starts at A/);
+});
+
+test('every place of Sinnoh has squares of its own', () => {
+  const sections = JSON.parse(readFileSync(new URL('../game/src/data/region_map/region_map_sections.json', import.meta.url), 'utf8'));
+  const places = checkPlaces(sections, 'MAPSEC_TWINLEAF_TOWN');
+  assert.ok(places.includes('MAPSEC_SANDGEM_TOWN') && !places.includes('MAPSEC_NEW_BARK_TOWN'));
 });
