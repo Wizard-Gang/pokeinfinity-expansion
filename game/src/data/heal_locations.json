@@ -404,6 +404,17 @@
       "respawn_x": 7,
       "respawn_y": 7,
       "respawn_npc": "LOCALID_SANDGEM_TOWN_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "only_in": "IS_DPPT",
+      "id": "HEAL_LOCATION_COPPERWICK",
+      "map": "MAP_COPPERWICK",
+      "x": 7,
+      "y": 10,
+      "respawn_map": "MAP_COPPERWICK_POKEMON_CENTER_1F",
+      "respawn_x": 7,
+      "respawn_y": 7,
+      "respawn_npc": "LOCALID_COPPERWICK_POKEMON_CENTER_1F_NURSE"
     }
   ]
 }

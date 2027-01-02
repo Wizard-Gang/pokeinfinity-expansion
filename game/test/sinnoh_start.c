@@ -139,9 +139,9 @@ TEST("The ways from Twinleaf Town to Sandgem Town join in both directions")
     EXPECT_EQ(MapIn(MAP_SANDGEM_TOWN, CONNECTION_WEST), Map(MAP_ROUTE201));
 }
 
-TEST("The ways to Route 202 and Route 219 stay closed")
+TEST("Sandgem Town leads north to Briar Lane, and the way to Route 219 stays closed")
 {
-    EXPECT_EQ(MapIn(MAP_SANDGEM_TOWN, CONNECTION_NORTH), NULL);
+    EXPECT_EQ(MapIn(MAP_SANDGEM_TOWN, CONNECTION_NORTH), Map(MAP_BRIAR_LANE));
     EXPECT_EQ(MapIn(MAP_SANDGEM_TOWN, CONNECTION_SOUTH), NULL);
     EXPECT_EQ(MapIn(MAP_SANDGEM_TOWN, CONNECTION_EAST), NULL);
 }

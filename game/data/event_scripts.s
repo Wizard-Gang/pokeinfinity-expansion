@@ -1188,6 +1188,12 @@ gStdScripts_End::
 	.include "data/maps/SandgemTown_AssistantsHouse_1F/scripts.inc"
 	.include "data/maps/SandgemTown_House/scripts.inc"
 	.include "data/maps/SandgemTown_AssistantsHouse_2F/scripts.inc"
+	.include "data/maps/BriarLane/scripts.inc"
+	.include "data/maps/Copperwick/scripts.inc"
+	.include "data/maps/Copperwick_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/Copperwick_Mart/scripts.inc"
+	.include "data/maps/Copperwick_Foundry/scripts.inc"
+	.include "data/maps/Copperwick_House/scripts.inc"
 	.include "data/scripts/sinnoh.inc"
 
 .endif

@@ -10094,6 +10094,29 @@
       "border_filepath": "data/layouts/SandgemTown_Lab/border.bin",
       "blockdata_filepath": "data/layouts/SandgemTown_Lab/map.bin",
       "layout_version": "sinnoh"
+    },
+    {
+      "id": "LAYOUT_BRIAR_LANE",
+      "name": "BriarLane_Layout",
+      "width": 32,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/BriarLane/border.bin",
+      "blockdata_filepath": "data/layouts/BriarLane/map.bin",
+      "layout_version": "sinnoh",
+      "margin_filepath": "data/layouts/BriarLane/margin.bin"
+    },
+    {
+      "id": "LAYOUT_COPPERWICK",
+      "name": "Copperwick_Layout",
+      "width": 32,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/Copperwick/border.bin",
+      "blockdata_filepath": "data/layouts/Copperwick/map.bin",
+      "layout_version": "sinnoh"
     }
   ]
 }

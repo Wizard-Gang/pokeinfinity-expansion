@@ -52,7 +52,7 @@ A trainer's ID also picks its "defeated" flag, so an ID range is a flag range to
 | 0-863 | Hoenn | Confirmed in the base |
 | 864-1487 | Kanto | Confirmed in the base |
 | 1488-2239 | Johto | Confirmed; 1488-1783 used. The base already has 209 of the 296. 1697-1701 are the first story trainers |
-| 2240-2815 | Sinnoh | Confirmed; 2240-2755 used |
+| 2240-2815 | Sinnoh | Confirmed; 2240-2755 used. The base already has 2240-2245 |
 | 2816-3167 | Sinnoh; no trainers, the flags hold items on the ground | Confirmed; the flags of 2816-3113 used |
 | 3168-4095 | Unova | Confirmed; within 3169-3783 used |
 
@@ -63,7 +63,7 @@ Numbers count from `RESERVED_VARS_START` (16720). 640 are reserved (0-639) since
 | Offsets | Owner | Checked |
 | --- | --- | --- |
 | 0-159 | Johto | Confirmed; 0-150 and 153-156 named. 143-144 hold the Apricorn trees that were picked today, and 145-150 Mom's savings and gifts. The name at 156 is the start of four variables, 156-159 |
-| 160-319 | Sinnoh | Confirmed; 160-315 used. The base already has 160-170, the first story states |
+| 160-319 | Sinnoh | Confirmed; 160-315 used. The base already has 160-171, the first story states and the errand in Copperwick |
 | 320-479 | Unova | Confirmed; all used |
 | 480-639 | Free | Confirmed; 480-511 were held for Sinnoh in notes only and no code uses them, so #223 released them |
 
@@ -73,7 +73,7 @@ Numbers count from `RESERVED_FLAGS_START` (7168). There are four blocks of 768, 
 
 | Offsets | Owner | Checked |
 | --- | --- | --- |
-| 0-767, block 1 | Sinnoh | Confirmed. The base already has 0-22, the first story |
+| 0-767, block 1 | Sinnoh | Confirmed. The base already has 0-25, the first story, Briar Lane and Copperwick |
 | 768-1535, block 2 | Unova | Confirmed |
 | 1536-1791, first 256 of block 3 | Unova | Confirmed; used to 1714 |
 | 1792-1919, 256-383 of block 3 | Sinnoh | Confirmed; 1792-1888 used. 1877-1888 hold the twelve ground items of settled collision 1 |
