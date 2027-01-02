@@ -72,6 +72,7 @@ Some things differ from Platinum for now:
 - People use sprites that the engine already has, such as Wally for Barry, Professor Birch for Rowan and Steven for Cyrus. The music comes from Hoenn and Kanto.
 - Water doesn't move, doors don't open and wild Pokémon are the same at every time of day.
 - The Pokémon Center has one floor.
+- The title screen shows an original scene that was drawn for this build: the Crown Belfry, a Chingling and the lights of the eight towns, one of them dark. Its banner reads SINNOH and EIGHT BELLS. The title song is still Emerald's.
 - Two items are missing, because the player can't reach them yet: the hidden Odd Keystone at tile 11, 29 in Twinleaf Town and TM38 at tile 25, 54 on the west bank of Lake Verity. The part that brings Surf adds them.
 - The encounter rate in the grass is 20 where Platinum has 30. Platinum turns away 60% of the tries first, so its 30 means a battle on about 12% of the steps. This engine has no such rule, and its 20 means about 11%. 30 would mean about 17%.
 

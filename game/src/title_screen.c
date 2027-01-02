@@ -75,6 +75,15 @@ static const u32 sTitleScreenSceneTilemap[] = INCGFX_U32("graphics/title_screen/
 static const u16 sTitleScreenScenePal[] = INCGFX_U16("graphics/title_screen/johto/scene.pal", ".gbapal");
 static const u32 sTitleScreenVersionGfx[] = INCGFX_U32("graphics/title_screen/johto/version.png", ".8bpp.smol", "-mwidth 8 -mheight 4");
 static const u16 sTitleScreenVersionPal[] = INCGFX_U16("graphics/title_screen/johto/version.png", ".gbapal");
+#elif IS_DPPT
+#define TITLE_IS_STILL     TRUE
+#define TITLE_VERSION_GFX  sTitleScreenVersionGfx
+#define TITLE_VERSION_PAL  sTitleScreenVersionPal
+static const u32 sTitleScreenSceneGfx[] = INCGFX_U32("graphics/title_screen/sinnoh/scene.png", ".4bpp.smol");
+static const u32 sTitleScreenSceneTilemap[] = INCGFX_U32("graphics/title_screen/sinnoh/scene.bin", ".smolTM");
+static const u16 sTitleScreenScenePal[] = INCGFX_U16("graphics/title_screen/sinnoh/scene.pal", ".gbapal");
+static const u32 sTitleScreenVersionGfx[] = INCGFX_U32("graphics/title_screen/sinnoh/version.png", ".8bpp.smol", "-mwidth 8 -mheight 4");
+static const u16 sTitleScreenVersionPal[] = INCGFX_U16("graphics/title_screen/sinnoh/version.png", ".gbapal");
 #else
 #define TITLE_IS_STILL     FALSE
 #define TITLE_VERSION_GFX  gTitleScreenEmeraldVersionGfx
