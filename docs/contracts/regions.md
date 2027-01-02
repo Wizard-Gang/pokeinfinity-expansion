@@ -66,7 +66,8 @@ The maps, texts and scenes come from [pret's pokeplatinum](https://github.com/pr
 Some things differ from Platinum for now:
 
 - Barry doesn't walk behind the player to the lake. He runs ahead and waits there, and he calls out when the player goes the other way. A partner who follows would change the saves of every game.
-- The rival is always called Barry. The player names him in the introduction, which is still Emerald's.
+- The rival is always called Barry. Platinum's introduction lets the player name him.
+- A new game opens with Wren, the keeper of the Crown Belfry, and a Chingling instead of Professor Rowan. She is an original character with the picture of an Expert, and her text belongs to the original story of this build. The music of the scene is still Emerald's.
 - The Pokédex has no Sinnoh order and there is no Sinnoh map. The Journal is story text.
 - People use sprites that the engine already has, such as Wally for Barry, Professor Birch for Rowan and Steven for Cyrus. The music comes from Hoenn and Kanto.
 - Water doesn't move, doors don't open and wild Pokémon are the same at every time of day.

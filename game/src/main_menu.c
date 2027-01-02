@@ -557,9 +557,11 @@ enum
 #define MAIN_MENU_BORDER_TILE   0x1D5
 #define BIRCH_DLG_BASE_TILE_NUM 0xFC
 
-// Who opens a new game: Professor Oak with a Marill in Johto, Professor Birch with a Lotad elsewhere.
-#define SPEECH_TEXT(line) (GAME_REGION == REGION_JOHTO ? gText_Oak_##line : gText_Birch_##line)
-#define SPEECH_SPECIES    (GAME_REGION == REGION_JOHTO ? SPECIES_MARILL : SPECIES_LOTAD)
+// Who opens a new game: Professor Oak with a Marill in Johto, Wren of the Crown Belfry with a Chingling
+// in Sinnoh, and Professor Birch with a Lotad elsewhere.
+#define BY_SPEAKER(oak, wren, birch) (GAME_REGION == REGION_JOHTO ? (oak) : GAME_REGION == REGION_SINNOH ? (wren) : (birch))
+#define SPEECH_TEXT(line) BY_SPEAKER(gText_Oak_##line, gText_Wren_##line, gText_Birch_##line)
+#define SPEECH_SPECIES    BY_SPEAKER(SPECIES_MARILL, SPECIES_CHINGLING, SPECIES_LOTAD)
 
 #if IS_HGSS
 static void Task_OakHelp_Ask(u8 taskId);
@@ -2086,8 +2088,8 @@ static void AddBirchSpeechObjects(u8 taskId)
     u8 brendanSpriteId;
     u8 maySpriteId;
 
-    if (GAME_REGION == REGION_JOHTO)
-        birchSpriteId = CreateTrainerSprite(TRAINER_PIC_PROFESSOR_OAK_FRLG, 0x88, 0x3C, 1, NULL);
+    if (GAME_REGION == REGION_JOHTO || GAME_REGION == REGION_SINNOH)
+        birchSpriteId = CreateTrainerSprite(BY_SPEAKER(TRAINER_PIC_PROFESSOR_OAK_FRLG, TRAINER_PIC_EXPERT_F, TRAINER_PIC_NONE), 0x88, 0x3C, 1, NULL);
     else
         birchSpriteId = AddNewGameBirchObject(0x88, 0x3C, 1);
     gSprites[birchSpriteId].callback = SpriteCB_Null;

@@ -213,6 +213,16 @@ extern const u8 gText_Birch_SoItsPlayer[];
 extern const u8 gText_Birch_YourePlayer[];
 extern const u8 gText_Birch_AreYouReady[];
 
+// The same speech in the Sinnoh build
+extern const u8 gText_Wren_Welcome[];
+extern const u8 gText_Wren_MainSpeech[];
+extern const u8 gText_Wren_AndYouAre[];
+extern const u8 gText_Wren_BoyOrGirl[];
+extern const u8 gText_Wren_WhatsYourName[];
+extern const u8 gText_Wren_SoItsPlayer[];
+extern const u8 gText_Wren_YourePlayer[];
+extern const u8 gText_Wren_AreYouReady[];
+
 // The same speech in the HeartGold / SoulSilver build
 extern const u8 gText_Oak_HelpAsk[];
 extern const u8 gText_Oak_HelpMenuControls[];

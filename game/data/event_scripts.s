@@ -1897,6 +1897,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 .if IS_HGSS
 	.include "data/text/oak_speech_johto.inc"
 .endif
+.if IS_DPPT
+	.include "data/text/wren_speech_sinnoh.inc"
+.endif
 	.include "data/scripts/dexnav.inc"
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
